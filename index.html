@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💪 Smart BMI Calculator</title>
+  <style>
+    /* ===== Animated Gradient Background ===== */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(270deg, #cce5ff, #d8b4fe, #ffc6ff);
+      background-size: 600% 600%;
+      animation: gradientShift 12s ease infinite;
+      color: #1e293b;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== Container Styling ===== */
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 25px;
+      padding: 40px 60px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #334155;
+      margin-bottom: 30px;
+    }
+
+    /* ===== Buttons ===== */
+    button {
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+
+    .start-btn {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      color: white;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.08);
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    }
+
+    .reset-btn {
+      background: linear-gradient(90deg, #ef4444, #f87171);
+      color: white;
+    }
+
+    .reset-btn:hover {
+      transform: scale(1.08);
+      background: linear-gradient(90deg, #dc2626, #fca5a5);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 0.9rem;
+      color: #334155;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💪 Welcome to the Smart BMI Calculator</h1>
+    <p>Know your Body Mass Index and get personalized health insights instantly.</p>
+
+    <button class="start-btn" onclick="goToCalculator()">🚀 Get Started</button>
+    <button class="reset-btn" onclick="resetPage()">🔄 Reset</button>
+  </div>
+
+  <footer>© 2025 Smart BMI | Designed with ❤️ by DYNAMIC DYNAMOS </footer>
+
+  <script>
+    function goToCalculator() {
+      window.location.href = "calculator.html"; // redirects to main BMI page
+    }
+
+    function resetPage() {
+      location.reload();
+    }
+  </script>
+</body>
+</html>

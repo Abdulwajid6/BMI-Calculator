@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💪 Smart BMI Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== Animated Gradient Background ===== */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(270deg, #cce5ff, #d8b4fe, #ffc6ff);
+      background-size: 600% 600%;
+      animation: gradientShift 12s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.4s ease;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== Container ===== */
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 40px 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 420px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #475569;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #334155;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: none;
+      height: 60px;
+    }
+
+    button {
+      margin: 10px 5px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+    }
+
+    .buttons button {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      color: white;
+    }
+
+    .reset {
+      background: linear-gradient(90deg, #ef4444, #f87171);
+    }
+
+    .speak {
+      background: linear-gradient(90deg, #22c55e, #10b981);
+    }
+
+    .tracker button {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      color: white;
+    }
+
+    .clear-btn {
+      background: linear-gradient(90deg, #ef4444, #f87171);
+      color: white;
+    }
+
+    .result h2 {
+      margin-top: 15px;
+      color: #1e293b;
+    }
+
+    .recommendations h3, .tracker h3, .history h3 {
+      color: #1d4ed8;
+      margin-top: 20px;
+    }
+
+    ul {
+      text-align: left;
+      list-style: none;
+      padding: 0;
+      color: #334155;
+    }
+
+    /* ===== Dark Mode ===== */
+    .dark {
+      background: linear-gradient(270deg, #0f172a, #1e293b, #475569);
+      color: #f1f5f9;
+    }
+
+    .dark .container {
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+    }
+
+    .dark input, .dark textarea {
+      background: rgba(51, 65, 85, 0.8);
+      color: #f8fafc;
+      border: 1px solid #64748b;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .theme-toggle button {
+      background: #1e293b;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="theme-toggle">
+    <button id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+  </div>
+
+  <div class="container">
+    <h1>💪 Smart BMI Calculator</h1>
+    <p class="subtitle">Get BMI, diet, workouts & progress insights</p>
+
+    <div class="input-group">
+      <label for="height">Height (cm)</label>
+      <input type="number" id="height" placeholder="Enter your height">
+    </div>
+
+    <div class="input-group">
+      <label for="weight">Weight (kg)</label>
+      <input type="number" id="weight" placeholder="Enter your weight">
+    </div>
+
+    <div class="buttons">
+      <button onclick="calculateBMI()">Calculate</button>
+      <button class="reset" onclick="resetFields()">Reset</button>
+      <button class="speak" onclick="speakResult()">🔊 Speak</button>
+    </div>
+
+    <div class="result">
+      <h2 id="bmi-value">Your BMI: --</h2>
+      <p id="bmi-category">Health Category: --</p>
+      <p id="bmi-advice"></p>
+
+      <div class="recommendations">
+        <h3>🍎 Diet Recommendation</h3>
+        <p id="diet-plan">--</p>
+
+        <h3>🏋️ Exercise Suggestion</h3>
+        <p id="exercise-plan">--</p>
+      </div>
+    </div>
+
+    <div class="tracker">
+      <h3>🗓 Daily Meal & Workout Tracker</h3>
+      <textarea id="mealInput" placeholder="Write today’s meals..."></textarea>
+      <textarea id="workoutInput" placeholder="Write today’s workout..."></textarea>
+      <button onclick="saveTracker()">Save Today’s Log</button>
+    </div>
+
+    <div class="history">
+      <h3>💾 BMI & Diet History</h3>
+      <ul id="historyList"></ul>
+      <button class="clear-btn" onclick="clearHistory()">🗑️ Clear History</button>
+    </div>
+  </div>
+
+  <footer>© 2025 Smart BMI | Designed with ❤️</footer>
+
+  <script>
+    let bmiValue = 0;
+    let category = "";
+
+    function calculateBMI() {
+      const height = parseFloat(document.getElementById("height").value);
+      const weight = parseFloat(document.getElementById("weight").value);
+
+      if (!height || !weight || height <= 0 || weight <= 0) {
+        alert("⚠️ Please enter valid height and weight!");
+        return;
+      }
+
+      bmiValue = (weight / ((height / 100) ** 2)).toFixed(2);
+      document.getElementById("bmi-value").innerText = `Your BMI: ${bmiValue}`;
+
+      if (bmiValue < 18.5) category = "Underweight 🍃";
+      else if (bmiValue < 24.9) category = "Normal Weight ✅";
+      else if (bmiValue < 29.9) category = "Overweight ⚠️";
+      else category = "Obese 🚨";
+
+      document.getElementById("bmi-category").innerText = `Health Category: ${category}`;
+      showRecommendations();
+      saveHistory();
+    }
+
+    function showRecommendations() {
+      let diet = "";
+      let exercise = "";
+
+      if (bmiValue < 18.5) {
+        diet = "Increase calorie intake — include nuts, milk, rice, eggs, and avocados.";
+        exercise = "Light strength training and yoga for muscle gain.";
+      } else if (bmiValue < 24.9) {
+        diet = "Maintain a balanced diet — fruits, vegetables, lean protein, and grains.";
+        exercise = "Moderate cardio and stretching to stay fit.";
+      } else if (bmiValue < 29.9) {
+        diet = "Reduce sugar & processed foods — eat salads, lean meat, and fruits.";
+        exercise = "30 mins daily brisk walking, cycling, or light jogging.";
+      } else {
+        diet = "Low-carb diet — avoid fried foods and sweets, eat green veggies.";
+        exercise = "Daily cardio, swimming, or jogging for 45 mins.";
+      }
+
+      document.getElementById("diet-plan").innerText = diet;
+      document.getElementById("exercise-plan").innerText = exercise;
+    }
+
+    function saveTracker() {
+      const meal = document.getElementById("mealInput").value;
+      const workout = document.getElementById("workoutInput").value;
+
+      if (meal === "" && workout === "") return;
+
+      const historyList = document.getElementById("historyList");
+      const date = new Date().toLocaleString();
+      const entry = document.createElement("li");
+      entry.textContent = `${date} → BMI: ${bmiValue} (${category}) | 🍴 ${meal} | 💪 ${workout}`;
+      historyList.appendChild(entry);
+
+      document.getElementById("mealInput").value = "";
+      document.getElementById("workoutInput").value = "";
+      localStorage.setItem("bmiHistory", historyList.innerHTML);
+    }
+
+    function clearHistory() {
+      document.getElementById("historyList").innerHTML = "";
+      localStorage.removeItem("bmiHistory");
+    }
+
+    function resetFields() {
+      document.getElementById("height").value = "";
+      document.getElementById("weight").value = "";
+      document.getElementById("bmi-value").innerText = "Your BMI: --";
+      document.getElementById("bmi-category").innerText = "Health Category: --";
+      document.getElementById("diet-plan").innerText = "--";
+      document.getElementById("exercise-plan").innerText = "--";
+    }
+
+    function speakResult() {
+      if (!bmiValue) return;
+      const msg = new SpeechSynthesisUtterance(`Your BMI is ${bmiValue}. You are ${category}.`);
+      msg.lang = "en-IN";
+      speechSynthesis.speak(msg);
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const themeBtn = document.getElementById("themeBtn");
+      themeBtn.textContent = document.body.classList.contains("dark")
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+    }
+
+    window.onload = () => {
+      const saved = localStorage.getItem("bmiHistory");
+      if (saved) document.getElementById("historyList").innerHTML = saved;
+    };
+  </script>
+</body>
+</html>
